@@ -153,7 +153,7 @@ jc.table(
 # (like this, but on real data), `04_diagnostics.py` (assumption checks per
 # `.claude/skills/diagnostics-aggressive.md`), `05_robustness.py` (placebo,
 # alternative estimators, sample restrictions), and `06_synthesis.py`
-# (findings tearsheet via `_helpers.reporting.emit_findings_tearsheet`).
+# (findings tearsheet via `_helpers.reporting.emit_findings_markdown`).
 #
 # See `showcase-rat-containerization/` for that full 10-notebook pattern on
 # a real causal question.
