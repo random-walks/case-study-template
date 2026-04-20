@@ -1,0 +1,27 @@
+{
+  "n_units": 40,
+  "n_periods": 24,
+  "n_records": 960,
+  "freq": "ME",
+  "period_kind": "timestamp",
+  "dimension": "site",
+  "outcome_cols": [
+    "n"
+  ],
+  "n_outcomes": 1,
+  "n_treatment_events": 1,
+  "treatment_event_names": [
+    "mitigation"
+  ],
+  "treated_unit_share": 0.5,
+  "weights_col": null,
+  "has_record_view": false,
+  "provenance": {
+    "data_source": null,
+    "license": null,
+    "citation": null,
+    "creator": null,
+    "dataset_version": null,
+    "created_at": "2026-04-20T16:10:06.124517+00:00"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "cache_key": "0381616930dc610d7fe0473f0737bbdb88a8c4665d0b134830508d23933ea58f",
+  "notebook": "notebooks/tour.py",
+  "cell_id": "tour:3",
+  "cell_name": "did_results",
+  "source_hash": "58f850ad3ba7eeb382814f8863d3d986f868c897431b3348de84699264acb53e",
+  "dep_keys": [
+    "903eaac4c8e594879980e7bb2196ee128ac073c147ee7a363a0559888baffd3e"
+  ],
+  "env_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "executed_at": "2026-04-20T16:10:06.607683Z",
+  "duration_ms": 477,
+  "status": "ok",
+  "outputs": [
+    {
+      "type": "execute_result",
+      "mime": "text/plain",
+      "blob": "b83addf7edd73cb842b28bbcb730906252e9c35ee38f2b484abb866d56bf12ee",
+      "execution_count": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/did_results.json",
+      "sha256": "d97c0068d5df053a19e1f045db66b5a114a14b5b472e96ecd2e269e149116efc",
+      "size": 570,
+      "mime": null,
+      "caption": "Four-estimator DiD ATT — all negative, consistent with -5 ground-truth effect",
+      "notes": null,
+      "tags": []
+    }
+  ]
+}

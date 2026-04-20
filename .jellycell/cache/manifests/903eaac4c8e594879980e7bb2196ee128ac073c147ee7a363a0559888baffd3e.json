@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "cache_key": "903eaac4c8e594879980e7bb2196ee128ac073c147ee7a363a0559888baffd3e",
+  "notebook": "notebooks/tour.py",
+  "cell_id": "tour:2",
+  "cell_name": "panel",
+  "source_hash": "4cbedc8870ff6c3af9175848187d97864ebb31f25734a598684ffc1d9ceb5523",
+  "dep_keys": [
+    "d8e14a5ea60764deb6b6f9f1050f91c40fbcd097a7e1cc8c743bd3321d4375fc"
+  ],
+  "env_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "executed_at": "2026-04-20T16:10:06.128771Z",
+  "duration_ms": 782,
+  "status": "ok",
+  "outputs": [
+    {
+      "type": "execute_result",
+      "mime": "text/plain",
+      "blob": "e77ec4872f548170c606e060c79acc141345d8fa2fbcd171678da6d0c169d799",
+      "execution_count": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/panel_summary.json",
+      "sha256": "03cc8e0a6de2de1e397b59bbacea9d882552624831dca546e5d3021243d3364a",
+      "size": 531,
+      "mime": null,
+      "caption": "Balanced panel: 40 sites × 24 months (treated N=20, t_0=2024-01-31)",
+      "notes": null,
+      "tags": []
+    }
+  ]
+}

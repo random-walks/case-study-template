@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "cache_key": "cfd28af006dbc2e6710819a7fb2f0f46e28480a5ef3d2f413f56d4e15c37a7df",
+  "notebook": "notebooks/tour.py",
+  "cell_id": "tour:4",
+  "cell_name": "main_results",
+  "source_hash": "6708e16982a64029a29cc9e2ae1f7e1961617f731d4ad734a8ea2117bbed6020",
+  "dep_keys": [],
+  "env_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "executed_at": "2026-04-20T16:10:07.194991Z",
+  "duration_ms": 585,
+  "status": "ok",
+  "outputs": [
+    {
+      "type": "execute_result",
+      "mime": "text/plain",
+      "blob": "6bec3da0670bc4541bd820d06d8a50dbf5f2da3fbb273267578f2c8c40c6e97d",
+      "execution_count": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/main_results.parquet",
+      "sha256": "8c45e416cd1bdb47ab6fd7942bdcac5e028d4ebdb0518e0ec33bb5729e30d738",
+      "size": 4266,
+      "mime": null,
+      "caption": "Four DiD estimators on synthetic mitigation panel",
+      "notes": "Ground-truth ATT = -5.0. All four estimators recover a negative effect; staggered-robust estimators (cs/sa/bjs) agree with TWFE here because adoption is non-staggered (single cohort).",
+      "tags": []
+    }
+  ]
+}
