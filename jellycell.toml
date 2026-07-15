@@ -1,5 +1,5 @@
 [project]
-name = "showcase-starter"
+name = "case-study-template"
 
 [paths]
 notebooks = "notebooks"
