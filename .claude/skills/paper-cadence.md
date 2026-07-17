@@ -8,7 +8,7 @@ description: Academic paper cadence for manuscripts — APA in-text citations, i
 This skill codifies the voice used in the canonical
 [`subway-access` CASESTUDY](https://github.com/random-walks/subway-access/blob/main/examples/accessibility-change-over-time/CASESTUDY.md)
 which is the reference implementation for this case study's manuscript.
-This repo's `manuscripts/MANUSCRIPT.md` follows the same cadence.
+The `manuscripts/MANUSCRIPT.md` you write for this study should follow the same cadence.
 
 ## Non-negotiables
 
@@ -110,6 +110,11 @@ Ship a `## 5.3 Limitations` subsection listing ≥5 specific, honest constraints
 ## Reference manuscripts (read before authoring)
 
 - `manuscripts/MANUSCRIPT.md` (this repo)
-  The canonical in-repo example. Read the abstract, §3, §4, and References before writing your own.
+  This is the file you are about to write. In a freshly instantiated template it does not
+  exist yet — `manuscripts/` ships only a `.gitkeep`. Read one of the published examples
+  below before drafting it.
+- [`case-study-rat-containerization` MANUSCRIPT.md](https://github.com/random-walks/case-study-rat-containerization/blob/main/manuscripts/MANUSCRIPT.md)
+  A full published example from a sibling repo. Read the abstract, §3, §4, and References
+  before writing your own.
 - [`subway-access` CASESTUDY.md upstream](https://github.com/random-walks/subway-access/blob/main/examples/accessibility-change-over-time/CASESTUDY.md)
   The v0.5 version with engine-audit appendix.
