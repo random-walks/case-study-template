@@ -27,7 +27,7 @@ demo (a synthetic-data DiD) — read it, then replace it with your study.
 
 ```bash
 uv sync
-for nb in notebooks/[0-9]*.py; do uv run jellycell run "$nb"; done   # or: uv run jellycell run notebooks/tour.py
+uv run jellycell run notebooks/tour.py   # your study: for nb in notebooks/[0-9]*.py; do uv run jellycell run "$nb"; done
 uv run jellycell render
 uv run jellycell lint
 ```

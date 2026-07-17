@@ -1,4 +1,4 @@
-# Binary formats (left over from the LFS export — keep git from mangling them).
+# Binary formats — keep git from mangling them (no LFS; committed artifacts stay small).
 *.png !text !filter !merge !diff
 *.jpg !text !filter !merge !diff
 *.jpeg !text !filter !merge !diff

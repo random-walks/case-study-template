@@ -59,7 +59,7 @@ Image("artifacts/figures/figure-3-event-study.png")
 
 **Symptom**: `ImportError: pyarrow is required for parquet support`.
 
-**Workaround**: we pin `pyarrow>=18` in `[project.dependencies]` (not optional). Installed by default.
+**Workaround**: none needed here — `pyarrow` is pulled in transitively by the `jellycell[server]` extra (fixed upstream in 1.3.5), so parquet support is installed by default. If a study reads/writes parquet directly, add `pyarrow>=18` to `[project.dependencies]` to make the dependency explicit.
 
 ## 4. `jc.table` on mixed-dtype column crashes ([#14](https://github.com/random-walks/jellycell/issues/14))
 
@@ -82,7 +82,7 @@ import jellycell.tearsheets as jt
 jt.findings(
     results={"twfe": {"att": 0.2, "n_obs": 1234}, "cs": {...}},
     out_path="manuscripts/FINDINGS.md",
-    project="case-study-rat-containerization",
+    project="case-study-template",
     template_overrides={"author": "Blaise", "month_year": "April 2026"},
 )
 ```
@@ -107,7 +107,7 @@ Use one `deps=` tag per dependency (nbformat enforces `^[^,]+$` on each tag):
 
 **Symptom**: setting `project = "foo"` in a nested `jellycell.toml` doesn't override a parent config's `[tool.jellycell] project`.
 
-**Workaround**: pass `--project <name>` on the CLI. Not an issue in this repo — a single root `jellycell.toml` sets `project = "case-study-rat-containerization"`, so plain `uv run jellycell run`/`render`/`lint`/`view` resolves correctly.
+**Workaround**: pass `--project <name>` on the CLI. Not an issue in this repo — a single root config (`[tool.jellycell] project` in `pyproject.toml`) sets `project = "case-study-template"`, so plain `uv run jellycell run`/`render`/`lint`/`view` resolves correctly.
 
 ## Cache semantics — the rules that do work
 
@@ -163,9 +163,9 @@ import pandas as pd
 import jellycell.api as jc
 
 summary = pd.DataFrame([
-    (m, r.atte, r.se, r.ci_low, r.ci_high, str(r.pvalue))
-    for m, r in result.items()
+    (r.method, r.att, r.se, r.ci_95[0], r.ci_95[1], str(r.p_value))
+    for r in result
 ], columns=["method", "ATT", "SE", "CI_low", "CI_high", "p"])
-summary["p"] = summary["p"].astype(str)  # #13 workaround
+summary["p"] = summary["p"].astype(str)  # #14 workaround
 jc.table(summary, name="main_results", caption="Four DiD estimators agree on sign; magnitudes within 5%")
 ```

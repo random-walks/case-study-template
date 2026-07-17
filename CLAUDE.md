@@ -1,9 +1,13 @@
 # CLAUDE.md — case-study-template
 
-The template for a blaise-oss published case study, developed from the
-`blaise-dev-workspace` meta-repo. When instantiated (via GitHub "Use this
-template"), rename everything `case-study-template` → `case-study-<slug>`
-and delete this paragraph.
+One node of the blaise-oss ecosystem, developed from the
+`blaise-dev-workspace` meta-repo (checked out at
+`repos/published-case-studies/case-study-template/`).
+Rules here win over workspace-level rules.
+
+This is the template for a blaise-oss published case study. When
+instantiated (via GitHub "Use this template"), rename everything
+`case-study-template` → `case-study-<slug>` and delete this paragraph.
 
 - Stack: Python 3.12, uv (never pip), jellycell, factor-factory (+ the
   study's data libraries).

@@ -3,7 +3,7 @@ site/
 .jellycell/
 journal.md
 
-# data caches (rebuilt from Socrata on first run)
+# data caches (refetched from the upstream source on first run)
 data/cache/
 data/raw/
 !data/README.md

@@ -12,13 +12,16 @@
 # Borusyak-Jaravel-Spiess), and emits the results as jellycell artifacts.
 #
 # **Not a real analysis.** The goal is to verify the toolchain and demonstrate
-# the canonical shape a showcase notebook takes. Copy this into
-# `pnpm showcase:new <name>` when starting a new case study.
+# the canonical shape a showcase notebook takes. When starting a new case study,
+# use this as the shape for notebook `01_load_and_preprocess.py` (see the
+# README's "Start a new case study").
 #
 # Pattern notes:
 # - No `jc.setup` cells (see `.claude/skills/jellycell-gotchas.md`).
 # - Imports inlined per cell.
-# - `STABLE_OVERRIDES` pinned so committed artifacts regen byte-identically.
+# - `panel_summary.json` carries a per-run timestamp; real studies pin
+#   `Provenance(created_at=...)` for byte-identical regen (see
+#   `.claude/skills/committed-tearsheets.md`).
 
 # %% tags=["jc.load", "name=complaint_records"]
 import datetime as dt
@@ -150,10 +153,10 @@ jc.table(
 #
 # In a real showcase, this notebook would be `01_load_and_preprocess.py`,
 # followed by `02_balance_and_pretrends.py` (event-study plot), `03_main_effects.py`
-# (like this, but on real data), `04_diagnostics.py` (assumption checks per
-# `.claude/skills/diagnostics-aggressive.md`), `05_robustness.py` (placebo,
-# alternative estimators, sample restrictions), and `06_synthesis.py`
-# (findings tearsheet via `_helpers.reporting.emit_findings_markdown`).
+# (like this, but on real data), `04_diagnostics.py` (assumption checks),
+# `05_robustness.py` (placebo, alternative estimators, sample restrictions),
+# and `06_synthesis.py` (findings tearsheet via
+# `jellycell.tearsheets.findings()`).
 #
-# See `showcase-rat-containerization/` for that full 10-notebook pattern on
-# a real causal question.
+# See the companion repo `case-study-rat-containerization` for that full
+# 14-notebook pattern on a real causal question.
