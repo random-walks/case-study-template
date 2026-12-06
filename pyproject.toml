@@ -8,10 +8,10 @@ dependencies = [
   "pandas>=2.2",
   "numpy>=1.26",
   "jellycell[server]>=1.4.0,<2",
-  "factor-factory[did]>=1.0.2,<2",
+  "factor-factory[did]>=1.1.0,<2",
   # add the data/analysis libraries this study needs, e.g.
   #   "nyc311[stats,spatial,dataframes,tearsheets]>=1.0.4,<2",
-  #   "subway-access[factor-factory,tearsheets]>=0.5,<0.6",
+  #   "subway-access[factor-factory,tearsheets]>=0.6,<0.7",
 ]
 
 [tool.uv]

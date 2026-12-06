@@ -1,15 +1,15 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -114,7 +114,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "factor-factory", extras = ["did"], specifier = ">=1.0.2,<2" },
+    { name = "factor-factory", extras = ["did"], specifier = ">=1.1.0,<2" },
     { name = "jellycell", extras = ["server"], specifier = ">=1.4.0,<2" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.2" },
@@ -134,7 +134,7 @@ name = "cffi"
 version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+    { name = "pycparser" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/57/5f/ff100cae70ebe9d8df1c01a00e510e45d9adb5c1fdda84791b199141de97/cffi-2.1.0.tar.gz", hash = "sha256:efc1cdd798b1aaf39b4610bba7aad28c9bea9b910f25c784ccf9ec1fa719d1f9", size = 531036, upload-time = "2026-07-06T21:34:30.382Z" }
 wheels = [
@@ -398,7 +398,7 @@ wheels = [
 
 [[package]]
 name = "factor-factory"
-version = "1.0.3"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "geopandas" },
@@ -413,9 +413,9 @@ dependencies = [
     { name = "seaborn" },
     { name = "shapely" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/91/f2a02334ca6c7e02f1d399758451dc9a3d9715494c9c16d4fb7bf9e96774/factor_factory-1.0.3.tar.gz", hash = "sha256:a3e539b2a2da566746e51425dfe5e2fdb4c015937c360b66dee529ba9b079dc1", size = 460200, upload-time = "2026-04-21T16:04:16.154Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ca/6a/d6c7f636baad3b46e189ae9e16d8593b6afe5f8c8af5e4bb356427b44766/factor_factory-1.1.0.tar.gz", hash = "sha256:3e9b13a07170aca211715c0026ffc876ae07c413ecd726c40350838a4ace8c3f", size = 485682, upload-time = "2026-12-06T05:18:44.395Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8b/24/a3272b56d8e17906509d98e933e98a60a5ccf222f4742951c4ad945e3e89/factor_factory-1.0.3-py3-none-any.whl", hash = "sha256:b88827e5c7ba84035ce6f6d70050fd9bb35ea5268a81f48bb58213286e131ccb", size = 195842, upload-time = "2026-04-21T16:04:14.181Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/61/c80ec419d51975bfa5a6e4413d2ee080f34b215dbfd8b75d3fc18b59a17e/factor_factory-1.1.0-py3-none-any.whl", hash = "sha256:7dce4e90270f7a87caf1f8569420d53d857c59b8509215ac29671a921d5597af", size = 209223, upload-time = "2026-12-06T05:18:42.946Z" },
 ]
 
 [package.optional-dependencies]
@@ -1285,7 +1285,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [

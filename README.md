@@ -34,13 +34,32 @@ uv run jellycell lint
 
 ## Publish to the site
 
-Register the study in `blaise-website`'s `scripts/sync-showcase-posts.ts`
-(a `ShowcaseSpec`: `showcaseDir` / `postSlug` / `project` / `summary` /
-`safeArtifacts`), then from the workspace root run
-`scripts/sync-case-study.sh <study>` — two cross-referenced commits (this
-repo first, then blaise-website). Never hand-edit the generated MDX;
-citations stay plain APA (the sync is the only linker), and don't
-hard-wrap hyphenated words across lines.
+Publishing is manual and takes three changes outside this repo before
+the first sync:
+
+1. **blaise-website**: add a `ShowcaseSpec` to
+   `scripts/sync-showcase-posts.ts` (`showcaseDir` is
+   `showcase-<name>`, which the sync maps to the repo directory
+   `case-study-<name>`; plus `postSlug`, `project`, `summary`,
+   `descOverride`, `safeArtifacts`). Commit that in blaise-website.
+2. **blaise-dev-workspace**: `scripts/sync-case-study.sh` only knows
+   the studies listed in it (`rat`, `resolution`, `subway`). Add a
+   short key for the new study in three places: the `ALL_STUDIES`
+   array, the `--check` case statement (key → post slug and repo
+   directory), and the "Resolve the study" case statement (key prefix →
+   `SLUG` and `ONLY`). `ONLY` is passed to the website sync as
+   `--only`, which matches the start of `postSlug`. Commit that in the
+   workspace repo.
+3. From the workspace root, run
+   `./scripts/sync-case-study.sh <key> --dry-run`, then without
+   `--dry-run`. It commits this repo first (if dirty), then the
+   generated post and assets in blaise-website, and pushes neither.
+   `./scripts/sync-case-study.sh --check` reports drift for every
+   registered study.
+
+Never hand-edit the generated MDX; citations stay plain APA (the sync
+is the only linker), and don't hard-wrap hyphenated words across
+lines.
 
 ## Structure
 

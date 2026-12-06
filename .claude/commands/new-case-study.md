@@ -20,9 +20,12 @@ Stand up `case-study-$1` by:
    `.claude/skills/paper-cadence.md`, and keep tearsheets reproducible per
    `.claude/skills/committed-tearsheets.md`.
 
-Publishing happens later from the workspace: register a `ShowcaseSpec` in
-`blaise-website`'s `scripts/sync-showcase-posts.ts`, then run
-`scripts/sync-case-study.sh case-study-$1`.
+Publishing happens later and is manual: register a `ShowcaseSpec` in
+`blaise-website`'s `scripts/sync-showcase-posts.ts`, add a study key for
+`$1` to the workspace `scripts/sync-case-study.sh` (it only accepts the
+studies listed in it), then run `./scripts/sync-case-study.sh <key>`
+from the workspace root. The README's "Publish to the site" section has
+the exact steps.
 
 Report the created repo and clone path, and remind the user that the next
 step is to define the research question in the notebook 01 load cell

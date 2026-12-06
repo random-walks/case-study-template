@@ -89,13 +89,34 @@ position (`results[0]`) or by method name (`results["cs"]`), and call
 ```python
 from factor_factory.engines.did import estimate as did_estimate
 
-# outcome defaults to panel.outcome_col; pass cluster="<col>" for clustered SEs.
-results = did_estimate(panel, methods=("twfe", "cs", "sa", "bjs"))
+# outcome defaults to panel.outcome_col. Pass cluster="unit_id" (or another
+# column in which units nest) for cluster-robust SEs; see the note below.
+results = did_estimate(panel, methods=("twfe", "cs", "sa", "bjs"), cluster="unit_id")
 
-# Cross-estimator sanity: all four should agree on the sign of the ATT.
-signs = {r.method: (r.att > 0) for r in results}
-assert len(set(signs.values())) == 1, f"Estimators disagree on sign: {signs}"
+# Cross-estimator check: report all four. Disagreement in sign or a large
+# gap in magnitude is a finding to explain, not something to assert away.
+for r in results:
+    print(r.method, round(r.att, 3), round(r.se, 3), r.p_value)
 ```
+
+**Clustering requires factor-factory >= 1.1.0.** In 1.0.3 and earlier,
+`cs`, `sa` and `bjs` accepted `cluster=` and ignored it, and `twfe`
+always clustered by unit whatever column was named; the `bjs` and `sa`
+SEs were also too small even at the unit level. From 1.1.0:
+
+- `twfe` clusters on the named column (`cluster=None` gives
+  heteroskedasticity-robust SEs);
+- `bjs` uses the Borusyak-Jaravel-Spiess conservative cluster-robust
+  variance (`cluster=None` clusters by unit);
+- `cs` and `sa` use unit-level influence-function SEs for `None` or
+  `"unit_id"`, and sum the influence function within clusters for any
+  other column (units must nest in clusters);
+- an unknown `cluster=` column raises `ValueError`;
+- `engines.sdid` raises `ValueError` on any `cluster=` other than
+  `None` or `"unit_id"`.
+
+Pin `factor-factory>=1.1.0` in `pyproject.toml` before relying on
+clustered SEs, and note the version in the manuscript.
 
 ## Canonical RDD pattern
 
